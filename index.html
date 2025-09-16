@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KMRL Smart Metro AI-OS</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      /* color system */
+      --primary-default: #157575;
+      --primary-subtle: #d0f0f0;
+      --background-default: #f9fafb;
+      --background-alt: #ffffff;
+      --surface-default: #ffffff;
+      --text-default: #1a1a1a;
+      --text-muted: #6b7280;
+      --border-subtle: #d1d5db;
+
+      /* spacing scale */
+      --spacing-4: 4px;
+      --spacing-8: 8px;
+      --spacing-12: 12px;
+      --spacing-16: 16px;
+      --spacing-24: 24px;
+      --spacing-28: 28px;
+      --spacing-32: 32px;
+
+      /* radius */
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      /* font */
+      --font-sans: "Segoe UI", Roboto, sans-serif;
+      --font-size-sm: 14px;
+      --font-size-base: 16px;
+      --font-size-lg: 20px;
+      --font-size-2xl: 28px;
+      --font-weight-medium: 500;
+      --font-weight-bold: 600;
+
+      /* shadow */
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--background-default);
+      color: var(--text-default);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-16);
+    }
+
+    .logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: var(--spacing-24);
+    }
+
+    .logo-placeholder {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-default);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: var(--spacing-12);
+    }
+
+    .logo-section h1 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-4);
+      text-align: center;
+    }
+
+    .login-card {
+      background: var(--surface-default);
+      padding: var(--spacing-32);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-8);
+    }
+
+    .login-card p {
+      font-size: var(--font-size-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--spacing-24);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: var(--spacing-24);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: var(--spacing-12);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-base);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: var(--spacing-16);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--background-alt);
+      color: var(--text-default);
+      font-size: var(--font-size-base);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-default);
+      box-shadow: 0 0 0 2px var(--primary-subtle);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: var(--spacing-16);
+      padding: var(--spacing-16);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      background: var(--primary-default);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: #0f5f5f;
+    }
+
+    .secure-text {
+      margin-top: var(--spacing-24);
+      font-size: var(--font-size-sm);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-8);
+    }
+
+    .demo-note {
+      margin-top: var(--spacing-24);
+      font-size: var(--font-size-sm);
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Section -->
+  <div class="logo-section">
+    <div class="logo-placeholder">
+      <i class="fas fa-train"></i>
+    </div>
+    <h1>KMRL Smart Metro AI-OS</h1>
+  </div>
+
+  <!-- Login Card -->
+  <div class="login-card">
+    <h2>Sign In</h2>
+    <p>Enter your credentials to access the system</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+
+    <div class="secure-text">
+      <i class="fas fa-shield-alt"></i> Secure Metro Authority Access
+    </div>
+  </div>
+
+  <p class="demo-note">Demo: Use any credentials to login</p>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "index1.html"; // Redirect to dashboard
+    });
+  </script>
+
+</body>
+</html>
